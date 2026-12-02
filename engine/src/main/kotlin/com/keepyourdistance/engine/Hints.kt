@@ -41,15 +41,20 @@ object Hints {
      */
     fun analyze(
         board: Board, locked: BooleanArray?, maxValue: Int, limits: SolveLimits, preferredCell: Int = -1,
+        /** Budget for each follow-up search (per candidate value, per culprit trial). */
+        valueLimits: SolveLimits = limits,
+        /** Squares to try first when looking for the move that broke the board (most recent first). */
+        culpritOrder: List<Int>? = null,
     ): HintAnalysis {
         val main = Solver.solve(board, maxValue, limits)
         if (main.status == SolveStatus.UNSATISFIABLE) {
             var culprit = -1
-            for (i in board.cells.indices.reversed()) {
+            val order = ((culpritOrder ?: emptyList()) + board.cells.indices.reversed()).distinct().take(40)
+            for (i in order) {
                 if (board.cells[i] == 0 || locked?.get(i) == true) continue
                 val trial = board.copy()
                 trial.cells[i] = 0
-                if (Solver.solve(trial, maxValue, limits).status == SolveStatus.SOLVED) {
+                if (Solver.solve(trial, maxValue, valueLimits).status == SolveStatus.SOLVED) {
                     culprit = i
                     break
                 }
@@ -68,7 +73,7 @@ object Hints {
                 else -> {
                     val trial = board.copy()
                     trial.cells[cell] = v
-                    when (Solver.solve(trial, maxValue, limits).status) {
+                    when (Solver.solve(trial, maxValue, valueLimits).status) {
                         SolveStatus.SOLVED -> Verdict.POSSIBLE
                         SolveStatus.UNSATISFIABLE -> Verdict.DEAD_END
                         SolveStatus.UNKNOWN -> Verdict.UNKNOWN

@@ -96,6 +96,10 @@ class GameState(
         return true
     }
 
+    /** Squares the player changed, most recent first (filled, unlocked squares only). */
+    fun recentCells(): List<Int> =
+        undoStack.asReversed().map { it[0] }.distinct().filter { board.cells[it] != 0 && !locked[it] }
+
     /** Clears every square the player filled and resets statistics. Clues stay. */
     fun restart() {
         for (i in board.cells.indices) if (!locked[i]) board.cells[i] = 0

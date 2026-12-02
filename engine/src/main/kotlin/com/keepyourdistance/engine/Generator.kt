@@ -83,6 +83,10 @@ object Generator {
         DailyPlan(8, 1, false),  // Sunday
     )
 
+    /** Size of the daily grid for a date and whether its solution is verified unique. */
+    fun dailyShape(epochDay: Long): Pair<Int, Boolean> =
+        week[Math.floorMod(epochDay + 3, 7L).toInt()].let { it.size to it.unique }
+
     /**
      * The daily challenge for a date given as days since 1970-01-01. Fully deterministic and offline:
      * the same date always yields the same puzzle on every device.

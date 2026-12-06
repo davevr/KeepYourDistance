@@ -103,7 +103,7 @@ Requirements: JDK 17 or newer, Android SDK with platform 35 and build-tools 35.
 
 ```
 echo "sdk.dir=/path/to/android-sdk" > local.properties
-./gradlew :app:installDebug          # debug build, signed with your local debug key
+./gradlew :app:installDebug          # debug build (com.keepyourdistance.game.debug), signed with your local debug key
 ./gradlew :app:bundleRelease         # Play bundle: app/build/outputs/bundle/release/app-release.aab
 ```
 

@@ -40,6 +40,10 @@ android {
         }
     }
     buildTypes {
+        debug {
+            // Lets a debug build sit next to the installed release app instead of colliding with its key.
+            applicationIdSuffix = ".debug"
+        }
         release {
             isMinifyEnabled = false
             if (storePath != null) signingConfig = signingConfigs.getByName("upload")

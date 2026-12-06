@@ -25,7 +25,7 @@ fun LearnScreen(vm: AppViewModel) {
     @Composable fun H(t: String) = Text(t, style = MaterialTheme.typography.headlineSmall, color = kyd.ink, modifier = Modifier.padding(top = 22.dp, bottom = 8.dp))
     @Composable fun P(t: String) = Text(t, color = kyd.ink, fontSize = 16.sp, lineHeight = 25.sp, modifier = Modifier.padding(bottom = 10.dp))
     ScreenColumn {
-        TopBar("The mathematics", onBack = { vm.back() })
+        TopBar("The Math", onBack = { vm.back() })
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
             H("A puzzle mathematicians care about")
             P("The game you are playing has a formal name: finding a packing colouring of a grid. Number every square so that two squares with the same number K are more than K steps apart. The smallest highest number that works is called the packing chromatic number.")

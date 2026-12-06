@@ -33,7 +33,7 @@ Download the APK from a tagged GitHub release (or build it yourself), open it on
 | Discovery | Collect optimal arrangements that differ by more than a rotation or reflection. Totals are shown only where they were established exhaustively (2 × 2 to 6 × 6). |
 | Research | Grids from 11 × 11 to 20 × 20, any number of saved experiments, import and export (JSON, CSV, text, PNG), independent validation and comparison with published results. |
 | How to play | Six short hands-on steps, then the goal. |
-| The mathematics | History of the problem and the 2023 proof for the infinite grid. |
+| The Math | History of the problem and the 2023 proof for the infinite grid. |
 
 ### Hints
 

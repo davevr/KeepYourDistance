@@ -81,7 +81,7 @@ private val steps = listOf(
         after = { g -> if (g.highest <= 3) "Highest number 3 — that is the best possible for 2 × 2." else "Filled! It can also be done with nothing higher than 3. Tap a square to change it, or move on." },
     ),
     Step(
-        "Four is enough", "Fill this 3 × 3 grid using only 1, 2, 3 and 4. Tip: start with as many 1s as you can.",
+        "Four is enough", "Fill this 3 × 3 grid using only 1, 2, 3 and 4. Tip: this grid can hold two 3s.",
         size = 3, numbers = 1..4, example = "2 1 3\n1 4 1\n3 1 2",
         done = { g, _ -> g.isComplete },
         after = { "An optimal board. No one can fill 3 × 3 with less than 4." },

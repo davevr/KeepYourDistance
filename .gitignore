@@ -6,3 +6,8 @@ local.properties
 *.iml
 .kotlin/
 __pycache__/
+# Signing material never goes in the repo
+keystore.properties
+*.keystore
+*.jks
+*.aab

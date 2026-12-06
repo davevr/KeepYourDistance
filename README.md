@@ -12,7 +12,7 @@ Fully offline. No ads, no accounts, no permissions.
 
 ## Install
 
-Download `KeepYourDistance-v1.0.apk` (from a tagged GitHub release, or build it yourself), open it on the phone and allow installation from that source. The APK is signed with the key in `keystore/`, so later versions install over older ones and keep your progress.
+Download the APK from a tagged GitHub release (or build it yourself), open it on the phone and allow installation from that source. A copy installed from Google Play is signed by Google, so it cannot update a sideloaded copy, or the other way round.
 
 ## How it plays
 
@@ -103,13 +103,32 @@ Requirements: JDK 17 or newer, Android SDK with platform 35 and build-tools 35.
 
 ```
 echo "sdk.dir=/path/to/android-sdk" > local.properties
-./gradlew :app:assembleRelease
-cp app/build/outputs/apk/release/app-release.apk KeepYourDistance-v1.0.apk
+./gradlew :app:installDebug          # debug build, signed with your local debug key
+./gradlew :app:bundleRelease         # Play bundle: app/build/outputs/bundle/release/app-release.aab
 ```
 
-Release builds are signed with `keystore/signing.keystore .  An APK signed with a different key cannot update an installed copy. 
+### Signing
 
-Pushing a tag such as `v1.0` runs `.github/workflows/release.yml`, which tests, builds and attaches `KeepYourDistance-v1.0.apk` to a GitHub release.
+No keys live in this repo. Google Play uses Play App Signing: Google holds the app signing key, and we sign uploads with an upload key that Google can reset if it is ever lost or leaked.
+
+Create the upload key once, outside the repo, and back it up somewhere safe (a password manager):
+
+```
+keytool -genkeypair -v -keystore ../keys/kyd-upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
+```
+
+Local release builds: copy `keystore.properties.example` to `keystore.properties` (gitignored) and fill it in. Without it, release builds come out unsigned.
+
+CI: add four repository secrets under Settings > Secrets and variables > Actions:
+
+| Secret | Value |
+|---|---|
+| `KYD_UPLOAD_KEYSTORE_BASE64` | `base64 -w0 kyd-upload.jks` (PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("kyd-upload.jks"))`) |
+| `KYD_KEYSTORE_PASSWORD` | keystore password |
+| `KYD_KEY_ALIAS` | `upload` |
+| `KYD_KEY_PASSWORD` | key password |
+
+Pushing a tag such as `v1.1` runs `.github/workflows/release.yml`, which tests, builds a signed AAB and APK, and attaches both to a GitHub release. Upload the AAB to Play. The workflow sets `versionCode` from the run number, so each build is higher than the last. Running the workflow by hand works too, and builds unsigned output if the secrets are missing.
 
 Other tasks:
 

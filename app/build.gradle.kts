@@ -1,8 +1,20 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+
+// Release signing comes from outside the repo: keystore.properties (local, gitignored)
+// or KYD_* environment variables (CI). Without either, release builds are left unsigned.
+val signingProps = Properties().apply {
+    val f = rootProject.file("keystore.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+fun signingValue(prop: String, env: String): String? =
+    signingProps.getProperty(prop)?.takeIf { it.isNotBlank() } ?: System.getenv(env)?.takeIf { it.isNotBlank() }
+val storePath = signingValue("storeFile", "KYD_KEYSTORE_FILE")
 
 android {
     namespace = "com.keepyourdistance.game"
@@ -12,23 +24,25 @@ android {
         applicationId = "com.keepyourdistance.game"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        // Play needs a higher versionCode on every upload; CI can pass -PversionCode=N.
+        versionCode = (project.findProperty("versionCode") as String?)?.toInt() ?: 1
+        versionName = (project.findProperty("versionName") as String?) ?: "1.0"
     }
 
-    // One committed key signs every build, so updates install over older versions and keep their data.
     signingConfigs {
-        getByName("debug") {
-            storeFile = rootProject.file("keystore/signing.keystore")
-            Password = "REMOVED"
-            keyAlias = "androiddebugkey"
-            Password = "REMOVED"
+        if (storePath != null) {
+            create("upload") {
+                storeFile = rootProject.file(storePath)
+                storePassword = signingValue("storePassword", "KYD_KEYSTORE_PASSWORD")
+                keyAlias = signingValue("keyAlias", "KYD_KEY_ALIAS")
+                keyPassword = signingValue("keyPassword", "KYD_KEY_PASSWORD")
+            }
         }
     }
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("debug")
+            if (storePath != null) signingConfig = signingConfigs.getByName("upload")
         }
     }
     compileOptions {

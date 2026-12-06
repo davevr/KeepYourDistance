@@ -138,7 +138,8 @@ class GameController(val id: String, private val vm: AppViewModel) {
     }
 
     fun select(value: Int) {
-        selected = if (selected == value && value == -1) 1 else value
+        // Tapping the current choice again clears it, hiding its zones and highlights.
+        selected = if (selected == value) 0 else value
         inspect = -1
         message = null
     }

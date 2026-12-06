@@ -24,7 +24,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -158,8 +157,10 @@ fun Card(
 @Composable
 fun PrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
     val kyd = LocalKyd.current
+    // Fade by colour, not Modifier.alpha: a graphics layer after background() dropped the fill when enabled flipped.
+    val fade = if (enabled) 1f else 0.4f
     Box(
-        modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(50)).background(kyd.accent).alpha(if (enabled) 1f else 0.4f)
+        modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(50)).background(kyd.accent.copy(alpha = fade))
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick).padding(horizontal = 22.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center,
     ) { Text(text, color = kyd.onAccent, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, textAlign = TextAlign.Center) }
@@ -169,11 +170,12 @@ fun PrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean 
 fun QuietButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
     val kyd = LocalKyd.current
     val shape = RoundedCornerShape(50)
+    val fade = if (enabled) 1f else 0.4f
     Box(
-        modifier.heightIn(min = 48.dp).clip(shape).border(1.dp, kyd.line, shape).alpha(if (enabled) 1f else 0.4f)
+        modifier.heightIn(min = 48.dp).clip(shape).border(1.dp, kyd.line.copy(alpha = fade), shape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick).padding(horizontal = 20.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center,
-    ) { Text(text, color = kyd.ink, fontWeight = FontWeight.Medium, fontSize = 15.sp, textAlign = TextAlign.Center) }
+    ) { Text(text, color = kyd.ink.copy(alpha = fade), fontWeight = FontWeight.Medium, fontSize = 15.sp, textAlign = TextAlign.Center) }
 }
 
 @Composable

@@ -80,7 +80,7 @@ class ScreenshotTest {
 
         seed("classic:4", "classic", "Classic 4 × 4", "1 2 1 3\n3 1 4 1\n1 5 1 2\n2 1 3 .")
         go(Screen.Game("classic:4"))
-        rule.runOnUiThread { val c = vm.controllerFor("classic:4"); c.select(1); c.tap(15) }
+        rule.runOnUiThread { val c = vm.controllerFor("classic:4"); c.selected = 1; c.tap(15) }
         settle(600)
         shot("07-completed")
 

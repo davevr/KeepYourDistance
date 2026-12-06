@@ -107,7 +107,7 @@ fun HomeScreen(vm: AppViewModel, prefs: Preferences) {
             VSpace(8.dp)
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (prefs.settings().tutorialDone) QuietButton("How to play", Modifier.weight(1f)) { vm.open(Screen.Tutorial) }
-                QuietButton("The mathematics", Modifier.weight(1f)) { vm.open(Screen.Learn) }
+                QuietButton("The Math", Modifier.weight(1f)) { vm.open(Screen.Learn) }
                 QuietButton("Settings", Modifier.weight(1f)) { vm.open(Screen.Settings) }
             }
             VSpace(28.dp)

@@ -99,7 +99,7 @@ Dependencies: AndroidX (Compose, Material 3, Activity, Lifecycle, DataStore) and
 
 ## Build
 
-Requirements: JDK 17 or newer, Android SDK with platform 35 and build-tools 35.
+Requirements: JDK 17 or newer, Android SDK with platform 36 and build-tools 36.
 
 ```
 echo "sdk.dir=/path/to/android-sdk" > local.properties

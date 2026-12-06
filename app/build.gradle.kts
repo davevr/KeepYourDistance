@@ -18,12 +18,12 @@ val storePath = signingValue("storeFile", "KYD_KEYSTORE_FILE")
 
 android {
     namespace = "com.keepyourdistance.game"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.keepyourdistance.game"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         // Play needs a higher versionCode on every upload; CI can pass -PversionCode=N.
         versionCode = (project.findProperty("versionCode") as String?)?.toInt() ?: 1
         versionName = (project.findProperty("versionName") as String?) ?: "1.0"

@@ -8,10 +8,11 @@ name: Build release
 #   KYD_KEYSTORE_PASSWORD       keystore password
 #   KYD_KEY_ALIAS               key alias (e.g. upload)
 #   KYD_KEY_PASSWORD            key password
-# Without them, manual runs build unsigned output and tag runs fail.
+# Without them, pull request and manual runs build unsigned output, and tag runs fail.
 on:
   push:
     tags: ["v*"]
+  pull_request:
   workflow_dispatch:
 
 permissions:

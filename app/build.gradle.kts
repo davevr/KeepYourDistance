@@ -1,8 +1,20 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+
+// Release signing comes from outside the repo: keystore.properties (local, gitignored)
+// or KYD_* environment variables (CI). Without either, release builds are left unsigned.
+val signingProps = Properties().apply {
+    val f = rootProject.file("keystore.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+fun signingValue(prop: String, env: String): String? =
+    signingProps.getProperty(prop)?.takeIf { it.isNotBlank() } ?: System.getenv(env)?.takeIf { it.isNotBlank() }
+val storePath = signingValue("storeFile", "KYD_KEYSTORE_FILE")
 
 android {
     namespace = "com.keepyourdistance.game"
@@ -17,15 +29,6 @@ android {
         versionName = (project.findProperty("versionName") as String?) ?: "1.0"
     }
 
-    // Release signing comes from outside the repo: keystore.properties (local, gitignored)
-    // or KYD_* environment variables (CI). Without either, release builds are left unsigned.
-    val signingProps = java.util.Properties().apply {
-        val f = rootProject.file("keystore.properties")
-        if (f.exists()) f.inputStream().use { load(it) }
-    }
-    fun signingValue(prop: String, env: String): String? =
-        signingProps.getProperty(prop)?.takeIf { it.isNotBlank() } ?: System.getenv(env)?.takeIf { it.isNotBlank() }
-    val storePath = signingValue("storeFile", "KYD_KEYSTORE_FILE")
     signingConfigs {
         if (storePath != null) {
             create("upload") {

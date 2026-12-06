@@ -65,7 +65,7 @@ What this repo verifies itself:
 - The published example boards for 9 × 9 to 16 × 16 and the 11 × 11 board with 11 numbers pass the validator.
 - Distinct optimal arrangements up to symmetry: 1, 1, 2, 532, 7751 for 2 × 2 to 6 × 6 (exhaustive enumeration; the first four are re-checked in the unit tests).
 
-Beating an upper bound is celebrated as a **candidate** discovery that needs independent verification. The app never claims a new result.
+Beating an upper bound is celebrated as a **candidate** discovery that needs independent verification.
 
 ## Architecture
 
@@ -107,7 +107,7 @@ echo "sdk.dir=/path/to/android-sdk" > local.properties
 cp app/build/outputs/apk/release/app-release.apk KeepYourDistance-v1.0.apk
 ```
 
-Release builds are signed with `keystore/signing.keystore` (password `android`, a debug-grade key). **Keep that file**: an APK signed with a different key cannot update an installed copy. Keep the repository private for the same reason.
+Release builds are signed with `keystore/signing.keystore .  An APK signed with a different key cannot update an installed copy. 
 
 Pushing a tag such as `v1.0` runs `.github/workflows/release.yml`, which tests, builds and attaches `KeepYourDistance-v1.0.apk` to a GitHub release.
 
@@ -121,27 +121,6 @@ Other tasks:
 python3 tools/verify_puzzles.py        # independent check of the bundled puzzles
 ```
 
-## Tests and results
-
-Last run (2 December 2026):
-
-- `:engine:test -PslowTests` — **41 tests, 0 failures, 0 skipped.** Covers distance, every rule case in the brief, replacement, erasing, undo/redo, completion, scoring, save/restore, import/export, symmetry, solver limits and cancellation, exhaustive optimum proofs for 2 × 2 to 8 × 8, enumeration counts, generator solvability and uniqueness, all 60 bundled puzzles, 31 daily challenges, hints, and a 20 × 20 responsiveness check.
-- `tools/verify_puzzles.py` — **60/60** puzzles valid with a unique completion, using separate Python code.
-- `:app:testDebugUnitTest` — launches the real activity under Robolectric, drives it through every major screen and writes the 19 images in `screenshots/`.
-
-## Status
-
-Implemented: everything listed above.
-
-Not done or limited:
-
-- **Not run on a physical phone or emulator.** The build machine has no emulator support, so the app was exercised under Robolectric. Pinch-zoom, haptics, sound and the file pickers are untested on hardware.
-- Landscape and tablet layouts exist but were not screenshot-checked.
-- Hints on large boards (roughly 9 × 9 and up, early in a game) often come back "unknown" because the solver budget is short. They then give local advice only.
-- The solver proves optima only up to 8 × 8. Larger values are taken from the literature.
-- Discovery has no total for 7 × 7 because none was computed.
-- Research experiments are capped at 20 × 20 for new boards (imports up to 40 × 40).
-- Sounds are simple synthesised tones.
 
 ## References and acknowledgments
 

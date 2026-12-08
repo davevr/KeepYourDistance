@@ -21,7 +21,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.keepyourdistance.game"
+        applicationId = "com.vronaystudios.keepyourdistance"
         minSdk = 26
         targetSdk = 36
         // Play needs a higher versionCode on every upload; CI can pass -PversionCode=N.

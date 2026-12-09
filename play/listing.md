@@ -1,6 +1,6 @@
 # Google Play listing
 
-Store assets: `icon-512.png` (app icon), `feature-1024x500.png` (feature graphic). Phone screenshots come from `../screenshots/`.
+Store assets: `icon-512.png` (app icon), `feature-1024x500.png` (feature graphic). Phone screenshots: `phone/`, eight renders from `../screenshots/` padded to 1548 x 2752 (Play requires 9:16).
 
 Privacy policy: https://davevr.github.io/KeepYourDistance/privacy.html
 

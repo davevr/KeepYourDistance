@@ -37,10 +37,11 @@ jobs:
       - name: Version
         run: |
           # versionCode rises with every workflow run, as Play requires; versionName comes from the tag.
+          # The repo was recreated after v1.2 (versionCode 108), so run numbers restarted; 200 keeps codes above it.
           NAME="${GITHUB_REF_NAME#v}"
           if [ "${GITHUB_REF_TYPE}" != "tag" ]; then NAME="dev-${GITHUB_RUN_NUMBER}"; fi
           echo "VERSION_NAME=$NAME" >> "$GITHUB_ENV"
-          echo "VERSION_CODE=$((100 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+          echo "VERSION_CODE=$((200 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
       - name: Upload key
         if: env.HAS_KEY == 'true'
         env:
